@@ -1,0 +1,11 @@
+# 本项目用到的 Python 包（括号里是作者实际测试过的版本，2026-12）
+# 安装：.venv/bin/pip install -r requirements.txt
+numpy>=2.0          # 2.5.5
+pandas>=2.2         # 3.1.2
+scipy>=1.13         # 1.18.1
+matplotlib>=3.9     # 3.11.2
+scikit-learn>=1.5   # 1.9.1  （HAR 线性回归）
+PyWavelets>=1.6     # 1.10.0 （小波变换，import 时写 pywt）
+torch>=2.3          # 2.15.0 （LSTM 和 BP 神经网络）
+baostock>=0.9       # 0.9.4  （下载行情，免注册）
+tabulate>=0.9       # 0.10.0 （把表格写成 Markdown）
