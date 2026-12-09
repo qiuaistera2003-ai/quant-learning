@@ -179,6 +179,11 @@ def fmt(df, cols):
 
 
 cols = ["MSE", "R2_oos", "QLIKE"]
+# 汇总表里 p 值很小时用科学计数法显示（否则会显示成 0.0000）；CSV 保留原始精度
+t3_md = t3.copy()
+for c in ["MSE1", "MSE2", "DM统计量"]:
+    t3_md[c] = t3_md[c].map(lambda v: f"{v:.4f}")
+t3_md["p值"] = t3_md["p值"].map(lambda v: f"{v:.2e}" if v < 1e-3 else f"{v:.4f}")
 with open(os.path.join(C.RESULT_DIR, "结果汇总.md"), "w", encoding="utf-8") as f:
     f.write("# 实验结果汇总（由 03_训练与评估.py 自动生成）\n\n")
     f.write(f"- 样本：训练 {int((d0['split']=='train').sum())}，验证 {int(mask['valid'].sum())}，"
@@ -188,7 +193,7 @@ with open(os.path.join(C.RESULT_DIR, "结果汇总.md"), "w", encoding="utf-8") 
     f.write("## 表 1 模型对比（不去噪）\n\n" + fmt(t1, cols).to_markdown(index=False) + "\n\n")
     f.write("## 表 2 小波预处理对比（测试集）\n\n" + fmt(t2, cols).to_markdown(index=False) + "\n\n")
     f.write("## 表 3 Diebold-Mariano 检验（测试集，神经网络取 10 种子平均预测）\n\n"
-            + t3.to_markdown(index=False, floatfmt=".4f") + "\n")
+            + t3_md.to_markdown(index=False, disable_numparse=True) + "\n")
 
 print(f"\n全部完成，用时 {time.time()-t0:.0f} 秒。结果见 results 文件夹。")
 print("\n表 2（测试集）:")
